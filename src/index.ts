@@ -31,6 +31,10 @@ app.use(demoGuard);
 app.use('/admin', routes);
 app.use('/admin', adminRoutes);
 
+app.get('/ping', (req, res) => {
+  res.send('👍');
+});
+
 app.get('/feed/:token', async (req, res) => {
   const users = await getCollection<User>('users');
   const foundUser = users.find((user) => user.feedToken === req.params.token);
